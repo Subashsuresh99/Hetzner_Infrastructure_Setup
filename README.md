@@ -1,7 +1,5 @@
 # Hetzner Cloud Terraform Assessment — 2 Web Servers Behind a Load Balancer
 
-**Hetzner Project Name:** Subash_Test  
-**Hetzner Project ID:** 12991687  
 
 ## Overview
 This Terraform project provisions:
@@ -45,7 +43,8 @@ hetzner-lb-assessment/
 - Verified version used: **Terraform v1.14.3**
   ```powershell
   terraform -version
-Hetzner Cloud API Token (provided)
+  ```
+- Hetzner Cloud API token
 
 ---
 
@@ -86,7 +85,7 @@ How to Test (Verify Distribution)
 $lb = terraform output -raw load_balancer_ipv4
 ```
 
-3) Send multiple requests to observe distribution
+2) Send multiple requests to observe distribution
 ```powershell
 1..10 | % { (Invoke-WebRequest "http://$lb/" -UseBasicParsing).Content }
 ```
